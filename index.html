@@ -4,255 +4,334 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dannion - Personal Portfolio</title>
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1a202c', // Dark background
+                        'secondary': '#2d3748', // Slightly lighter dark background
+                        'accent': '#4299e1', // Blue accent
+                        'text-primary': '#e2e8f0', // Light text
+                        'text-secondary': '#a0aec0', // Secondary text color
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for smooth scrolling and minimal animations -->
     <style>
-        /* Custom dark theme overrides */
-        html.dark {
-            color-scheme: dark;
+        html {
+            scroll-behavior: smooth;
         }
-        html.dark body {
-            background-color: #1f2937; /* dark slate gray */
-            color: #e5e7eb; /* light gray */
+        .project-card:hover .project-image {
+            transform: scale(1.05);
         }
-        html.dark .text-gray-800 {
-            color: #1e293b; /* very dark blue for contrast */
+        .project-card:hover .project-overlay {
+            opacity: 1;
         }
-        html.dark .bg-white {
-            background-color: #374151; /* slate gray */
+         /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        html.dark .border-gray-200 {
-            border-color: #4b5563; /* slightly lighter slate */
-        }
-        html.dark .hover\:bg-gray-700:hover {
-            background-color: #4b5563; 
-        }
-        html.dark .text-blue-500 {
-            color: #60a5fa; /* light blue */
-        }
-        html.dark .hover\:text-blue-400:hover {
-            color: #93c5fd;
-        }
-        html.dark .odd\:bg-gray-800:nth-child(odd) {
-            background-color: #2d3748; /* dark gray */
-        }
-        html.dark .even\:bg-gray-700:nth-child(even) {
-            background-color: #374151; /* slate gray */
+        .fade-in-element {
+            animation: fadeIn 1s ease-in-out forwards;
         }
     </style>
 </head>
-<body class="font-sans antialiased text-gray-900 dark:text-gray-100 bg-gray-100 dark:bg-gray-900">
+<body class="bg-primary text-text-primary font-sans">
 
-    <header class="bg-white text-gray-800 dark:bg-gray-800 dark:text-gray-100 shadow-md py-4 fixed w-full top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center px-6">
-            <div>
-                <a href="#home" class="text-2xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 transition duration-300">Dannion</a>
+    <!-- Navigation -->
+    <nav class="bg-secondary shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="text-text-primary text-2xl font-bold hover:text-accent">Dannion</a>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#about" class="hover:text-accent transition duration-300">About</a></li>
+                <li><a href="#skills" class="hover:text-accent transition duration-300">Skills</a></li>
+                <li><a href="#projects" class="hover:text-accent transition duration-300">Projects</a></li>
+                <li><a href="#contact" class="hover:text-accent transition duration-300">Contact</a></li>
+            </ul>
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-text-primary hover:text-accent focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
             </div>
-            <nav>
-                <ul class="flex space-x-6">
-                    <li><a href="#about" class="hover:text-blue-500 dark:hover:text-blue-300 transition duration-300">About</a></li>
-                    <li><a href="#skills" class="hover:text-blue-500 dark:hover:text-blue-300 transition duration-300">Skills</a></li>
-                    <li><a href="#projects" class="hover:text-blue-500 dark:hover:text-blue-300 transition duration-300">Projects</a></li>
-                    <li><a href="#contact" class="hover:text-blue-500 dark:hover:text-blue-300 transition duration-300">Contact</a></li>
-                </ul>
-            </nav>
         </div>
-    </header>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary">
+            <ul class="px-4 py-2 space-y-2">
+                <li><a href="#about" class="block hover:text-accent transition duration-300">About</a></li>
+                <li><a href="#skills" class="block hover:text-accent transition duration-300">Skills</a></li>
+                <li><a href="#projects" class="block hover:text-accent transition duration-300">Projects</a></li>
+                <li><a href="#contact" class="block hover:text-accent transition duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <main class="pt-20">
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-primary relative overflow-hidden">
+        <!-- Background Gradient/Overlay -->
+        <div class="absolute inset-0 opacity-50" style="background: radial-gradient(circle, rgba(66,153,225,0.2) 0%, rgba(26,32,44,1) 70%);"></div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10 fade-in-element">
+            <h1 class="text-5xl md:text-7xl font-bold text-text-primary mb-4 leading-tight">
+                Dannion - <span class="text-accent">AI Systems Engineer & Product Builder</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                Building and deploying intelligent systems, crafting intuitive products, and driving innovation.
+            </p>
+            <a href="#projects" class="bg-accent text-primary font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-blue-400 transition duration-300 text-lg">
+                View My Work
+            </a>
+        </div>
+    </section>
 
-        <!-- Home Section -->
-        <section id="home" class="container mx-auto min-h-screen flex items-center justify-center px-6 py-16">
-            <div class="text-center">
-                <h1 class="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-gray-100">Dannion</h1>
-                <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8">Software Engineer | Problem Solver | Innovator</p>
-                <a href="#projects" class="px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white rounded-md shadow-lg hover:bg-blue-700 dark:hover:bg-blue-400 transition duration-300 text-lg">View My Work</a>
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 fade-in-element">
+                <h2 class="text-4xl font-bold text-text-primary mb-6">About Me</h2>
+                <p class="text-lg text-text-secondary leading-relaxed mb-4">
+                    Driven by a passion for AI and product development, I focus on creating impactful solutions that blend technical expertise with user-centric design. My background includes hands-on experience with AI infrastructure, agent-based systems, and bringing products from concept to reality.
+                </p>
+                <p class="text-lg text-text-secondary leading-relaxed">
+                    I thrive in dynamic environments, constantly exploring new technologies and methodologies to solve complex problems. My goal is to contribute to cutting-edge projects where innovation and strategic thinking are key.
+                </p>
             </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="container mx-auto px-6 py-16">
-            <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-                <div class="md:w-1/4 text-center md:text-left">
-                    <img src="https://via.placeholder.com/150" alt="Dannion's Photo" class="rounded-full mx-auto md:mx-0 w-32 h-32 object-cover">
-                </div>
-                <div class="md:w-3/4">
-                    <h2 class="text-3xl font-bold mb-4 text-gray-900 dark:text-gray-100">About Me</h2>
-                    <p class="mb-4 leading-relaxed">Dedicated and results-oriented Software Engineer with a passion for building efficient, scalable, and innovative solutions. Experienced in a wide range of technologies and committed to continuous learning and professional growth. I thrive in collaborative environments and enjoy tackling complex challenges head-on.</p>
-                    <p class="leading-relaxed">My background includes [mention key experiences or education, e.g., developing enterprise applications, contributing to open-source projects, or a specific degree]. I am always eager to leverage my skills to contribute to meaningful projects and drive technological advancement.</p>
+            <div class="md:w-1/2 flex justify-center md:justify-end fade-in-element">
+                <!-- Dannion's Photo -->
+                <div class="w-64 h-64 rounded-full overflow-hidden shadow-xl border-4 border-accent">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8fHx8fHx8fDgwfHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" alt="Dannion" class="w-full h-full object-cover">
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-8 text-gray-900 dark:text-gray-100">Skills</h2>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-primary">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-text-primary mb-12">Skills & Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Technical Skills -->
+                <div class="text-left fade-in-element">
+                    <h3 class="text-2xl font-semibold text-accent mb-4">Technical Skills</h3>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2">
+                        <li>AI Infrastructure</li>
+                        <li>Hermes Agent</li>
+                        <li>Python</li>
+                        <li>Product Management</li>
+                        <li>Forex Analysis</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>HTML5 & CSS3</li>
+                        <li>React.js</li>
+                        <li>Node.js</li>
+                        <li>SQL & NoSQL Databases</li>
+                        <li>RESTful APIs</li>
+                        <li>Git & Version Control</li>
+                    </ul>
+                </div>
+
+                <!-- Tools & Technologies -->
+                <div class="text-left fade-in-element">
+                    <h3 class="text-2xl font-semibold text-accent mb-4">Tools & Technologies</h3>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2">
+                        <li>Tailwind CSS</li>
+                        <li>Docker</li>
+                        <li>Jira</li>
+                        <li>VS Code</li>
+                        <li>Cloud Platforms (AWS basics)</li>
+                    </ul>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="text-left fade-in-element">
+                    <h3 class="text-2xl font-semibold text-accent mb-4">Soft Skills</h3>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2">
+                        <li>Problem-Solving</li>
+                        <li>Critical Thinking</li>
+                        <li>Collaboration</li>
+                        <li>Adaptability</li>
+                        <li>Communication</li>
+                        <li>Program Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-text-primary text-center mb-12">Featured Projects</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Skill Category: Programming Languages -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
-                    <h3 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100 border-b pb-2">Programming Languages</h3>
-                    <ul>
-                        <li class="mb-2 flex justify-between items-center">
-                            <span class="text-gray-700 dark:text-gray-300">Python</span>
-                            <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2 flex justify-between items-center">
-                            <span class="text-gray-700 dark:text-gray-300">JavaScript</span>
-                            <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2 flex justify-between items-center">
-                            <span class="text-gray-700 dark:text-gray-300">Java</span>
-                            <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2 flex justify-between items-center">
-                            <span class="text-gray-700 dark:text-gray-300">C++</span>
-                            <span class="text-blue-500 dark:text-blue-400">⭐⭐</span>
-                        </li>
-                    </ul>
+
+                <!-- Project Card 1 -->
+                <div class="bg-primary rounded-lg shadow-xl overflow-hidden project-card fade-in-element">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518770660439-463615009757?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8fHx8fHx8fDgwfHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" alt="Project 1" class="w-full h-48 object-cover project-image transition duration-300 ease-in-out">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 project-overlay opacity-0 flex items-center justify-center transition duration-300 ease-in-out">
+                            <a href="#project-details-1" class="text-white border-2 border-accent py-2 px-4 rounded hover:bg-accent transition duration-300">View Details</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-text-primary mb-2">AI Agent Orchestration System</h3>
+                        <p class="text-text-secondary mb-4">Developed a system for managing and orchestrating multiple AI agents, enhancing complex task automation.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Python</span>
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Hermes Agent</span>
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Docker</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-accent hover:underline">Live Demo</a>
+                            <a href="#" class="text-accent hover:underline">GitHub Repo</a>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Skill Category: Frameworks & Libraries -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
-                    <h3 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100 border-b pb-2">Frameworks & Libraries</h3>
-                    <ul>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">React</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Node.js</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Django</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Spring Boot</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐</span>
-                        </li>
-                    </ul>
+                <!-- Project Card 2 -->
+                <div class="bg-primary rounded-lg shadow-xl overflow-hidden project-card fade-in-element">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8fHx8fHx8fDgwfHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" alt="Project 2" class="w-full h-48 object-cover project-image transition duration-300 ease-in-out">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 project-overlay opacity-0 flex items-center justify-center transition duration-300 ease-in-out">
+                            <a href="#project-details-2" class="text-white border-2 border-accent py-2 px-4 rounded hover:bg-accent transition duration-300">View Details</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-text-primary mb-2">Product Management Dashboard</h3>
+                        <p class="text-text-secondary mb-4">Built a dashboard for product managers to track project progress, user feedback, and key metrics.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">React</span>
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Node.js</span>
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Tailwind CSS</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-accent hover:underline">Live Demo</a>
+                            <a href="#" class="text-accent hover:underline">GitHub Repo</a>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Skill Category: Databases -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
-                    <h3 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100 border-b pb-2">Databases</h3>
-                    <ul>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">PostgreSQL</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">MySQL</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">MongoDB</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Redis</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐</span>
-                        </li>
-                    </ul>
+                <!-- Project Card 3 -->
+                <div class="bg-primary rounded-lg shadow-xl overflow-hidden project-card fade-in-element">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533758714863-1b7689633a4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8fHx8fHx8fDgwfHx8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=400" alt="Project 3" class="w-full h-48 object-cover project-image transition duration-300 ease-in-out">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 project-overlay opacity-0 flex items-center justify-center transition duration-300 ease-in-out">
+                            <a href="#project-details-3" class="text-white border-2 border-accent py-2 px-4 rounded hover:bg-accent transition duration-300">View Details</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-text-primary mb-2">Forex Analysis Tool</h3>
+                        <p class="text-text-secondary mb-4">Developed a tool to analyze forex market trends, integrating real-time data and predictive algorithms.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Python</span>
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Pandas</span>
+                            <span class="bg-accent text-primary text-sm font-medium px-3 py-1 rounded">Matplotlib</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-accent hover:underline">Live Demo</a>
+                            <a href="#" class="text-accent hover:underline">GitHub Repo</a>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Skill Category: Tools & Technologies -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
-                    <h3 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100 border-b pb-2">Tools & Technologies</h3>
-                    <ul>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Docker</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Kubernetes</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">AWS</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Git</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">CI/CD</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Skill Category: Methodologies -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
-                    <h3 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100 border-b pb-2">Methodologies</h3>
-                    <ul>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Agile</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">Scrum</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐⭐</span>
-                        </li>
-                        <li class="mb-2">
-                            <span class="text-gray-700 dark:text-gray-300">TDD</span> <span class="text-blue-500 dark:text-blue-400">⭐⭐⭐</span>
-                        </li>
-                    </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-primary">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-text-primary mb-12">Get In Touch</h2>
+            <div class="max-w-xl mx-auto bg-secondary rounded-lg shadow-xl p-10 fade-in-element">
+                <p class="text-lg text-text-secondary mb-8">
+                    Have a project in mind or just want to connect? Feel free to reach out!
+                </p>
+                <!-- Contact Form -->
+                <form id="contact-form">
+                    <div class="mb-6">
+                        <input type="text" id="name" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-primary border border-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-accent" required>
+                    </div>
+                    <div class="mb-6">
+                        <input type="email" id="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg bg-primary border border-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-accent" required>
+                    </div>
+                    <div class="mb-6">
+                        <textarea id="message" rows="5" placeholder="Your Message" class="w-full px-4 py-3 rounded-lg bg-primary border border-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-accent" required></textarea>
+                    </div>
+                    <button type="submit" class="bg-accent text-primary font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-blue-400 transition duration-300 text-lg w-full">
+                        Send Message
+                    </button>
+                </form>
+                <!-- Social Links -->
+                <div class="mt-10 flex justify-center space-x-6">
+                    <a href="#" class="hover:text-accent transition duration-300">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v8h-2zm0 4h2v2h-2z"/></svg> <!-- LinkedIn Icon -->
+                    </a>
+                    <a href="#" class="hover:text-accent transition duration-300">
+                         <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 18.375c-3.565 0-6.375-2.81-6.375-6.375 0-3.565 2.81-6.375 6.375-6.375 3.565 0 6.375 2.81 6.375 6.375 0 3.565-2.81 6.375-6.375 6.375zm0-10.75c-2.302 0-4.125 1.823-4.125 4.125s1.823 4.125 4.125 4.125c2.302 0 4.125-1.823 4.125-4.125s-1.823-4.125-4.125-4.125z"/></svg> <!-- GitHub Icon -->
+                    </a>
+                    <a href="#" class="hover:text-accent transition duration-300">
+                         <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0 2c-3.126 0-5.962 1.552-7.714 4.016.152.118.316.22.49.338 1.564.964 3.285 1.65 5.231 1.742 1.944-.092 3.667-.778 5.231-1.743.172-.118.338-.22.491-.338-1.751-2.464-4.587-4.016-7.714-4.016zm-5.5.941c1.433-1.286 3.519-2.091 5.5-2.091 2.02 0 4.093.804 5.511 2.116-.12.119-.233.235-.356.351-1.269-1.059-2.99-1.706-4.911-1.706-1.922 0-3.643.648-4.912 1.706-.122-.116-.233-.232-.355-.351zm3.5 7.159c-1.164 0-2.412.235-3.5.466.327.817.911 1.444 1.609 1.922.698-.478 1.282-1.105 1.609-1.922-1.088-.231-2.336-.466-3.5-.466z"/></svg> <!-- Email Icon -->
+                    </a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-8 text-gray-900 dark:text-gray-100">Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 hover:shadow-xl transition duration-300">
-                    <h3 class="text-2xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Project Alpha</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">Description of Project Alpha. Developed a scalable web application using React and Node.js, focusing on user experience and performance.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">React</span>
-                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded-full text-sm">Node.js</span>
-                        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 rounded-full text-sm">MongoDB</span>
-                    </div>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline">GitHub</a>
-                        <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline">Live Demo</a>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 hover:shadow-xl transition duration-300">
-                    <h3 class="text-2xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Project Beta</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">Description of Project Beta. Implemented a data processing pipeline using Python and PostgreSQL for efficient data analysis and reporting.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-600 dark:text-yellow-300 rounded-full text-sm">Python</span>
-                        <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded-full text-sm">PostgreSQL</span>
-                        <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 rounded-full text-sm">AWS</span>
-                    </div>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline">GitHub</a>
-                        <a href="#" class="text-blue-500 dark:text-blue-400 hover:underline">Documentation</a>
-                    </div>
-                </div>
-
-                <!-- Add more projects as needed -->
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-8 text-gray-900 dark:text-gray-100">Contact Me</h2>
-            <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-8 md:p-12 max-w-3xl mx-auto">
-                <p class="text-center text-gray-700 dark:text-gray-300 mb-6">Have a project in mind or just want to connect? Feel free to reach out!</p>
-                <div class="text-center space-y-4">
-                    <p>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">Email:</span>
-                        <a href="mailto:dannon@example.com" class="text-blue-500 dark:text-blue-400 hover:underline">dannon@example.com</a>
-                    </p>
-                    <p>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">LinkedIn:</span>
-                        <a href="https://linkedin.com/in/your-profile" target="_blank" class="text-blue-500 dark:text-blue-400 hover:underline">linkedin.com/in/your-profile</a>
-                    </p>
-                    <p>
-                        <span class="font-semibold text-gray-900 dark:text-gray-100">GitHub:</span>
-                        <a href="https://github.com/your-username" target="_blank" class="text-blue-500 dark:text-blue-400 hover:underline">github.com/your-username</a>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="mt-16 py-8 bg-gray-800 dark:bg-gray-900 text-gray-300 text-center">
-        <p>&copy; 2026 Dannion. All rights reserved.</p>
+    <!-- Footer -->
+    <footer class="bg-secondary py-8">
+        <div class="container mx-auto px-4 text-center text-text-secondary">
+            &copy; 2026 Dannion. All rights reserved.
+        </div>
     </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+    
+    <!-- JavaScript for Form Submission (Basic) -->
+    <script>
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Basic validation
+            if (!name || !email || !message) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            // Simulate form submission (replace with actual API call/email service)
+            console.log('Form Submitted:');
+            console.log('Name:', name);
+            console.log('Email:', email);
+            console.log('Message:', message);
+
+            alert('Message sent! Thank you.');
+
+            // Clear the form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        });
+    </script>
 
 </body>
 </html>
